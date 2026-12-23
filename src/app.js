@@ -1,3 +1,4 @@
+import './pwa.js?v=20261223-7353a7b';
 import {
   COLORS, DIFFICULTIES, generateCode, scoreGuess,
   totalCodes, countCandidates, dailyPuzzle, dateKey,
