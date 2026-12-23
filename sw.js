@@ -1,14 +1,14 @@
 // codebreaker service worker. Cache version is tied to the asset version in
-// index.html (?v=20261223-7353a7b); bump both together on CSS/JS changes.
-const CACHE = "codebreaker-20261223-7353a7b";
+// index.html (?v=20261223-a8e6f41); bump both together on CSS/JS changes.
+const CACHE = "codebreaker-20261223-a8e6f41";
 const SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./src/styles/tokens.css?v=20261223-7353a7b",
-  "./src/styles/app.css?v=20261223-7353a7b",
-  "./src/app.js?v=20261223-7353a7b",
-  "./src/pwa.js?v=20261223-7353a7b",
+  "./src/styles/tokens.css?v=20261223-a8e6f41",
+  "./src/styles/app.css?v=20261223-a8e6f41",
+  "./src/app.js?v=20261223-a8e6f41",
+  "./src/pwa.js?v=20261223-a8e6f41",
   "./src/engine.js",
   "./favicon.ico",
   "./favicon-32.png",
