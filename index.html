@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Codebreaker — Daily Code &amp; Three Difficulties</title>
+  <meta name="description" content="Crack the secret color code. Daily puzzle, Easy to Hard, duplicate pegs, possibility counter, streaks and stats — client-only, no account, plays in your browser." />
+  <meta name="theme-color" content="#0F172A" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="src/styles/tokens.css?v=20261223-c0deb01" />
+  <link rel="stylesheet" href="src/styles/app.css?v=20261223-c0deb01" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <div><div class="brand-name">Codebreaker</div><div class="brand-sub" id="mode-label">Daily code</div></div>
+      </div>
+      <div class="topbar-actions">
+        <button id="stats-btn" class="icon-btn" aria-label="Statistics" title="Statistics">▦</button>
+        <button id="rules-btn" class="icon-btn" aria-label="How to play" title="How to play">?</button>
+        <button id="theme-btn" class="icon-btn" aria-label="Toggle light or dark theme" title="Theme">◐</button>
+        <button id="sound-btn" class="icon-btn" aria-label="Toggle sound" title="Sound">♪</button>
+      </div>
+    </header>
+
+    <nav class="mode-tabs" aria-label="Game mode">
+      <button class="mode-tab" data-mode="daily">Daily <span id="streak-badge" class="badge" hidden></span></button>
+      <button class="mode-tab" data-mode="easy">Easy</button>
+      <button class="mode-tab" data-mode="medium">Medium</button>
+      <button class="mode-tab" data-mode="hard">Hard</button>
+    </nav>
+
+    <section class="hud card">
+      <div class="hud-stat"><span class="hud-label">Guesses</span><span class="hud-value" id="hud-guesses">0/10</span></div>
+      <div class="hud-stat"><span class="hud-label">Time</span><span class="hud-value" id="hud-time">0:00</span></div>
+      <div class="hud-stat" id="hud-possible-wrap"><span class="hud-label">Possible</span><span class="hud-value" id="hud-possible">—</span></div>
+      <div class="hud-actions">
+        <button id="new-btn" class="btn btn-primary btn-sm">New game</button>
+      </div>
+    </section>
+
+    <main class="board-wrap card">
+      <div class="secret-row" aria-label="Secret code">
+        <span class="row-num">?</span>
+        <div class="pegs" id="secret-pegs"></div>
+        <span class="secret-note" id="secret-note">Secret code</span>
+      </div>
+      <div id="history" class="history" aria-label="Guess history"></div>
+      <div id="current-row" class="guess-row current" aria-label="Current guess"></div>
+      <div id="end-overlay" class="overlay" hidden>
+        <p class="end-title" id="end-title">Cracked it! 🎉</p>
+        <p id="end-detail" class="end-detail"></p>
+        <div class="end-actions">
+          <button id="share-btn" class="btn btn-secondary">Share result</button>
+          <button id="again-btn" class="btn btn-primary">Play again</button>
+        </div>
+      </div>
+    </main>
+
+    <section class="controls">
+      <div id="palette" class="palette" aria-label="Color palette"></div>
+      <div class="tool-row">
+        <button id="clear-btn" class="tool-btn">⌫<span>Clear</span></button>
+        <button id="submit-btn" class="btn btn-primary submit-btn" disabled>Submit guess</button>
+      </div>
+      <div class="toggles">
+        <label class="toggle"><input type="checkbox" id="dup-toggle" checked /> Duplicates allowed</label>
+        <label class="toggle"><input type="checkbox" id="counter-toggle" checked /> Possibility counter</label>
+      </div>
+      <p class="hint-line" id="hint-line">Tap a color to place a peg. Tap a placed peg to remove it.</p>
+    </section>
+
+    <footer class="foot">Client-only — progress and stats stay in your browser.</footer>
+  </div>
+
+  <dialog id="rules-dialog" class="sheet">
+    <h2>How to play</h2>
+    <p>Crack the secret code of colored pegs before your guesses run out.</p>
+    <ul>
+      <li><strong>Easy:</strong> 4 pegs, 6 colors, 12 guesses. <strong>Medium:</strong> 4 pegs, 8 colors, 10 guesses. <strong>Hard:</strong> 5 pegs, 8 colors, 10 guesses.</li>
+      <li><strong>Duplicates are allowed</strong> — the same color can appear more than once in the secret code, unless you turn duplicates off for a new game.</li>
+      <li>After each guess you get feedback pegs: <span class="fb-demo exact"></span> right color, right spot; <span class="fb-demo color"></span> right color, wrong spot. Feedback order doesn't match peg positions.</li>
+      <li>Tap colors to place pegs, tap a placed peg to remove it, then submit. Keyboard: 1–8 places colors, Backspace removes, Enter submits.</li>
+      <li>The <strong>possibility counter</strong> shows how many codes still fit all feedback so far. Toggle it off for a purer game.</li>
+      <li>The <strong>Daily</strong> code is the same for everyone and rotates difficulty by weekday. Crack it to build your streak.</li>
+      <li>Each color also has a symbol, so the game works without relying on color alone.</li>
+    </ul>
+    <button class="btn btn-primary" data-close>Got it</button>
+  </dialog>
+
+  <dialog id="stats-dialog" class="sheet">
+    <h2>Statistics</h2>
+    <div id="stats-body"></div>
+    <button class="btn btn-primary" data-close>Close</button>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="src/app.js?v=20261223-c0deb01"></script>
+</body>
+</html>
